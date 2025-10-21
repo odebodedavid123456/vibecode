@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Personal Intro — Frontend Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .hover-section { transition: transform .25s ease, box-shadow .25s ease; }
+    .hover-section:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-[#f6efe6] via-[#f9f5ef] to-[#f3e9da] text-slate-900 font-serif antialiased">
+  <!-- Header -->
+  <header class="w-full py-6 text-center">
+    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Hi, I'm <span class="text-indigo-600">David</span></h1>
+    <p class="mt-3 text-base sm:text-lg font-semibold text-slate-700">Frontend Developer passionate about crafting intuitive and beautiful web experiences.</p>
+  </header>
+
+  <!-- Main Intro Section -->
+  <main class="max-w-4xl mx-auto px-6 py-10 space-y-10">
+    <!-- Profile Card -->
+    <section class="hover-section bg-white rounded-2xl p-6 shadow-sm text-center fade-in">
+      <img src="https://via.placeholder.com/120" alt="Profile photo" class="mx-auto rounded-full w-28 h-28 object-cover shadow-md">
+      <h2 class="mt-4 text-2xl font-semibold">About Me</h2>
+      <p class="mt-3 text-base sm:text-lg font-semibold text-slate-700">I'm a frontend developer focused on creating clean, responsive, and user-friendly designs using HTML, CSS, and JavaScript. I enjoy bringing designs to life and making the web more enjoyable for everyone.</p>
+    </section>
+
+    <!-- Passions Section -->
+    <section class="hover-section bg-white rounded-2xl p-6 shadow-sm fade-in">
+      <h2 class="text-xl sm:text-2xl font-semibold text-center">My Passions</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-4">
+        <div class="p-4 rounded-xl bg-indigo-50 text-center hover:bg-indigo-100 transition">
+          <h3 class="font-semibold">UI/UX Design</h3>
+          <p class="text-base sm:text-lg font-semibold text-slate-700 mt-1">I love designing interfaces that feel smooth, accessible, and enjoyable.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-50 text-center hover:bg-amber-100 transition">
+          <h3 class="font-semibold">Web Animation</h3>
+          <p class="text-base sm:text-lg font-semibold text-slate-700 mt-1">Adding subtle animations that make interactions delightful and engaging.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-green-50 text-center hover:bg-green-100 transition">
+          <h3 class="font-semibold">Clean Code</h3>
+          <p class="text-base sm:text-lg font-semibold text-slate-700 mt-1">I focus on writing structured, reusable, and readable code for maintainable projects.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Goals Section -->
+    <section class="hover-section bg-white rounded-2xl p-6 shadow-sm text-center fade-in">
+      <h2 class="text-xl sm:text-2xl font-semibold">My Goal as a Developer</h2>
+      <p class="mt-3 text-base sm:text-lg font-semibold text-slate-700 max-w-2xl mx-auto">My goal is to keep improving my frontend skills, contribute to open-source projects, and collaborate with creative teams to build meaningful digital experiences that inspire and help users around the world.</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4 mt-6">
+        <button id="projectsBtn" class="px-6 py-3 rounded-lg bg-amber-600 text-white font-semibold hover:bg-amber-700 transition">View My Projects</button>
+        <button id="contactBtn" class="px-6 py-3 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">Contact Me</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-8 text-center text-sm text-slate-500">© <span id="year"></span> David — Frontend Developer</footer>
+
+  <script>
+    // Year auto-update
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple contact alert
+    document.getElementById('contactBtn').addEventListener('click', function(){
+      alert('Thanks for reaching out! You can contact me at: david@example.com');
+    });
+
+    // Projects button smooth scroll
+    document.getElementById('projectsBtn').addEventListener('click', function(){
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    });
+
+    // Fade-in on scroll
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.2 };
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => { appearOnScroll.observe(fader); });
+  </script>
+</body>
+</html>
