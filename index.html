@@ -1,93 +1,332 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Personal Intro — Frontend Developer</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    html { scroll-behavior: smooth; }
-    .hover-section { transition: transform .25s ease, box-shadow .25s ease; }
-    .hover-section:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
-    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #f5f1eb 0%, #e8ddd4 100%);
+            min-height: 100vh;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(245, 241, 235, 0.85), rgba(232, 221, 212, 0.85)), 
+                              url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .section-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .section-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .fade-in-delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .fade-in-delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .fade-in-delay-3 {
+            animation-delay: 0.6s;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .serif-heading {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .subtext {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+    </style>
 </head>
-<body class="bg-gradient-to-br from-[#f6efe6] via-[#f9f5ef] to-[#f3e9da] text-slate-900 font-serif antialiased">
-  <!-- Header -->
-  <header class="w-full py-6 text-center">
-    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight">Hi, I'm <span class="text-indigo-600">David</span></h1>
-    <p class="mt-3 text-base sm:text-lg font-semibold text-slate-700">Frontend Developer passionate about crafting intuitive and beautiful web experiences.</p>
-  </header>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-sm border-b border-amber-100">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl serif-heading font-semibold text-amber-900">Portfolio</h1>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-amber-800 hover:text-amber-600 transition-colors">About</a>
+                    <a href="#passions" class="text-amber-800 hover:text-amber-600 transition-colors">Passions</a>
+                    <a href="#goals" class="text-amber-800 hover:text-amber-600 transition-colors">Goals</a>
+                    <a href="#contact" class="text-amber-800 hover:text-amber-600 transition-colors">Contact</a>
+                </div>
+                <button class="md:hidden text-amber-800">☰</button>
+            </div>
+        </div>
+    </nav>
 
-  <!-- Main Intro Section -->
-  <main class="max-w-4xl mx-auto px-6 py-10 space-y-10">
-    <!-- Profile Card -->
-    <section class="hover-section bg-white rounded-2xl p-6 shadow-sm text-center fade-in">
-      <img src="https://via.placeholder.com/120" alt="Profile photo" class="mx-auto rounded-full w-28 h-28 object-cover shadow-md">
-      <h2 class="mt-4 text-2xl font-semibold">About Me</h2>
-      <p class="mt-3 text-base sm:text-lg font-semibold text-slate-700">I'm a frontend developer focused on creating clean, responsive, and user-friendly designs using HTML, CSS, and JavaScript. I enjoy bringing designs to life and making the web more enjoyable for everyone.</p>
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="fade-in">
+                <h1 class="text-5xl md:text-7xl serif-heading font-bold text-amber-900 text-shadow mb-6">
+                    Frontend Developer
+                </h1>
+            </div>
+            <div class="fade-in fade-in-delay-1">
+                <p class="text-2xl md:text-3xl text-amber-800 mb-8 subtext">
+                    Crafting beautiful, responsive web experiences with passion and precision
+                </p>
+            </div>
+            <div class="fade-in fade-in-delay-2">
+                <button onclick="scrollToProjects()" class="bg-amber-700 hover:bg-amber-800 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                    View My Projects
+                </button>
+            </div>
+            <div class="fade-in fade-in-delay-3 mt-12">
+                <div class="floating">
+                    <svg class="w-8 h-8 text-amber-700 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="bg-white/70 backdrop-blur-sm rounded-3xl p-8 md:p-12 section-hover">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl serif-heading font-bold text-amber-900 mb-6">HI I'M DAVID</h2>
+                    <p class="text-xl text-amber-800 subtext">
+                        A passionate frontend developer with a love for creating intuitive, accessible, and visually stunning web applications
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <h3 class="text-2xl serif-heading font-semibold text-amber-800">My Journey</h3>
+                        <p class="text-lg text-amber-700 leading-relaxed">
+                            Starting with a curiosity for how websites work, I've grown into a developer who believes in the power of clean code and user-centered design. Every project is an opportunity to learn and create something meaningful.
+                        </p>
+                    </div>
+                    <div class="space-y-6">
+                        <h3 class="text-2xl serif-heading font-semibold text-amber-800">Skills & Expertise</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="bg-amber-100 text-amber-800 px-4 py-2 rounded-full text-sm font-medium">React</span>
+                            <span class="bg-amber-100 text-amber-800 px-4 py-2 rounded-full text-sm font-medium">JavaScript</span>
+                            <span class="bg-amber-100 text-amber-800 px-4 py-2 rounded-full text-sm font-medium">TypeScript</span>
+                            <span class="bg-amber-100 text-amber-800 px-4 py-2 rounded-full text-sm font-medium">CSS3</span>
+                            <span class="bg-amber-100 text-amber-800 px-4 py-2 rounded-full text-sm font-medium">Tailwind</span>
+                            <span class="bg-amber-100 text-amber-800 px-4 py-2 rounded-full text-sm font-medium">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- Passions Section -->
-    <section class="hover-section bg-white rounded-2xl p-6 shadow-sm fade-in">
-      <h2 class="text-xl sm:text-2xl font-semibold text-center">My Passions</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-4">
-        <div class="p-4 rounded-xl bg-indigo-50 text-center hover:bg-indigo-100 transition">
-          <h3 class="font-semibold">UI/UX Design</h3>
-          <p class="text-base sm:text-lg font-semibold text-slate-700 mt-1">I love designing interfaces that feel smooth, accessible, and enjoyable.</p>
+    <section id="passions" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl serif-heading font-bold text-amber-900 mb-6">My Passions</h2>
+                <p class="text-xl text-amber-800 subtext">
+                    What drives me to create exceptional digital experiences
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-8 section-hover">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl serif-heading font-semibold text-amber-800 mb-4">Clean Code</h3>
+                        <p class="text-lg text-amber-700 leading-relaxed">
+                            Writing maintainable, scalable code that not only works but tells a story. Every line has a purpose.
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-8 section-hover">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl serif-heading font-semibold text-amber-800 mb-4">User Experience</h3>
+                        <p class="text-lg text-amber-700 leading-relaxed">
+                            Creating interfaces that feel intuitive and delightful. Every interaction should bring joy to the user.
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-8 section-hover">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl serif-heading font-semibold text-amber-800 mb-4">Innovation</h3>
+                        <p class="text-lg text-amber-700 leading-relaxed">
+                            Pushing boundaries and exploring new technologies to create cutting-edge solutions that make a difference.
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="p-4 rounded-xl bg-amber-50 text-center hover:bg-amber-100 transition">
-          <h3 class="font-semibold">Web Animation</h3>
-          <p class="text-base sm:text-lg font-semibold text-slate-700 mt-1">Adding subtle animations that make interactions delightful and engaging.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-green-50 text-center hover:bg-green-100 transition">
-          <h3 class="font-semibold">Clean Code</h3>
-          <p class="text-base sm:text-lg font-semibold text-slate-700 mt-1">I focus on writing structured, reusable, and readable code for maintainable projects.</p>
-        </div>
-      </div>
     </section>
 
     <!-- Goals Section -->
-    <section class="hover-section bg-white rounded-2xl p-6 shadow-sm text-center fade-in">
-      <h2 class="text-xl sm:text-2xl font-semibold">My Goal as a Developer</h2>
-      <p class="mt-3 text-base sm:text-lg font-semibold text-slate-700 max-w-2xl mx-auto">My goal is to keep improving my frontend skills, contribute to open-source projects, and collaborate with creative teams to build meaningful digital experiences that inspire and help users around the world.</p>
-      <div class="flex flex-col sm:flex-row justify-center gap-4 mt-6">
-        <button id="projectsBtn" class="px-6 py-3 rounded-lg bg-amber-600 text-white font-semibold hover:bg-amber-700 transition">View My Projects</button>
-        <button id="contactBtn" class="px-6 py-3 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">Contact Me</button>
-      </div>
+    <section id="goals" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="bg-white/70 backdrop-blur-sm rounded-3xl p-8 md:p-12 section-hover">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl serif-heading font-bold text-amber-900 mb-6">My Goals</h2>
+                    <p class="text-xl text-amber-800 subtext">
+                        Where I'm heading and what I hope to achieve as a frontend developer
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl serif-heading font-semibold text-amber-800 mb-6">Short-term Goals</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-amber-600 rounded-full mt-3 flex-shrink-0"></div>
+                                <p class="text-lg text-amber-700">Master advanced React patterns and state management</p>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-amber-600 rounded-full mt-3 flex-shrink-0"></div>
+                                <p class="text-lg text-amber-700">Build a comprehensive portfolio of diverse projects</p>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-amber-600 rounded-full mt-3 flex-shrink-0"></div>
+                                <p class="text-lg text-amber-700">Contribute to open-source projects and the developer community</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl serif-heading font-semibold text-amber-800 mb-6">Long-term Vision</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-amber-600 rounded-full mt-3 flex-shrink-0"></div>
+                                <p class="text-lg text-amber-700">Lead frontend development teams and mentor junior developers</p>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-amber-600 rounded-full mt-3 flex-shrink-0"></div>
+                                <p class="text-lg text-amber-700">Create innovative web applications that solve real-world problems</p>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-amber-600 rounded-full mt-3 flex-shrink-0"></div>
+                                <p class="text-lg text-amber-700">Stay at the forefront of web technology and best practices</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
-  </main>
 
-  <!-- Footer -->
-  <footer class="py-8 text-center text-sm text-slate-500">© <span id="year"></span> David — Frontend Developer</footer>
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="bg-white/70 backdrop-blur-sm rounded-3xl p-8 md:p-12 section-hover">
+                <h2 class="text-4xl md:text-5xl serif-heading font-bold text-amber-900 mb-6">Let's Connect</h2>
+                <p class="text-xl text-amber-800 mb-8 subtext">
+                    Ready to collaborate on something amazing? I'd love to hear from you.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a class="bg-amber-100 hover:bg-amber-200 text-amber-800 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 cursor-pointer" onclick="scrollToProjects()">
+                        View My Projects
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <script>
-    // Year auto-update
-    document.getElementById('year').textContent = new Date().getFullYear();
+    <!-- Footer -->
+    <footer class="py-12 px-6 bg-amber-900/10">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-amber-800 text-lg">&copy; 2024 Frontend Developer Portfolio. Made with passion and precision.</p>
+        </div>
+    </footer>
 
-    // Simple contact alert
-    document.getElementById('contactBtn').addEventListener('click', function(){
-      alert('Thanks for reaching out! You can contact me at: david@example.com');
-    });
+    <script>
+        // Smooth scroll to projects section
+        function scrollToProjects() {
+            document.getElementById('passions').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
 
-    // Projects button smooth scroll
-    document.getElementById('projectsBtn').addEventListener('click', function(){
-      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-    });
+        // Add scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
 
-    // Fade-in on scroll
-    const faders = document.querySelectorAll('.fade-in');
-    const appearOptions = { threshold: 0.2 };
-    const appearOnScroll = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      });
-    }, appearOptions);
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
 
-    faders.forEach(fader => { appearOnScroll.observe(fader); });
-  </script>
+        // Observe all sections for scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(section);
+            });
+        });
+
+        // Mobile menu toggle (placeholder)
+        document.querySelector('button').addEventListener('click', () => {
+            alert('Mobile menu would open here');
+        });
+    </script>
 </body>
 </html>
